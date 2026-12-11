@@ -1,11 +1,12 @@
 import { byPlatform } from '../helpers/platform';
 import { Timeouts } from '../helpers/timeouts';
 
-// Android dialogs have no accessibility ids, and the resource id is prefixed with "android:"
-// or the app package depending on the dialog theme, so XPath with contains() is the fallback.
-const ANDROID_TITLE = '//*[contains(@resource-id, "id/alertTitle")]';
-const ANDROID_MESSAGE = '//*[contains(@resource-id, "id/message")]';
-const ANDROID_OK_BUTTON = '//*[contains(@resource-id, "id/button1")]';
+// Android dialogs have no accessibility ids. The demo app's React Native alert uses an AndroidX
+// title id; the platform id is kept as a fallback for apps on the framework AlertDialog.
+const ANDROID_TITLE = '//*[@resource-id="com.wdiodemoapp:id/alert_title" or @resource-id="android:id/alertTitle"]';
+const ANDROID_MESSAGE = '//*[@resource-id="android:id/message"]';
+// Android renders alert button labels in upper case.
+const ANDROID_OK_BUTTON = '//android.widget.Button[@text="OK"]';
 const IOS_ALERT = '-ios predicate string:type == "XCUIElementTypeAlert"';
 
 /**

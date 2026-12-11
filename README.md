@@ -36,7 +36,7 @@ src/
     users.ts             a fresh user per test, no stored credentials
 test/specs/
   smoke/                 run on every PR
-  regression/            run nightly
+  regression/            run on main, nightly and on demand
 scripts/download-apps.sh fetches the demo app builds into apps/
 .github/workflows/mobile-e2e.yml
 ```
@@ -56,8 +56,9 @@ selectors live only in screen objects; waits and timeouts live only in helpers.
   syslog into `reports/` and attaches them to Allure.
 - **Flaky tests are tracked, not hidden.** One spec retry in CI only. Anything that passes on retry
   goes on a list to fix.
-- **CI cost.** Android runs on cheap Linux runners. iOS needs macOS runners, so PRs run the smoke
-  suite and the nightly schedule runs everything.
+- **CI speed.** PRs run the smoke suite for fast feedback; pushes to `main`, the nightly schedule and
+  manual runs run everything. (On a private repo, macOS minutes cost ~10x Linux, so you'd keep iOS
+  to smoke on PRs.)
 
 ## Setup on a Mac
 

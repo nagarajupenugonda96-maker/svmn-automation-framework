@@ -72,14 +72,14 @@ jobs:
       - name: Run tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          SUITE: ${{ github.event_name == 'schedule' && 'regression' || 'smoke' }}
+          SUITE: ${{ github.event_name == 'pull_request' && 'smoke' || 'all' }}
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          # Smoke on PRs, everything nightly.
+          # Smoke on PRs; everything on main, nightly and manual runs.
           script: npx wdio run config/wdio.android.conf.ts $( [ "$SUITE" = "smoke" ] && echo "--suite smoke" )
       - uses: actions/upload-artifact@v4
         if: always()
@@ -105,12 +105,12 @@ jobs:
       - run: npm run drivers:ios
       - name: Show available simulators
         run: xcrun simctl list devices available | grep -i iphone
-      # macOS minutes cost more: smoke on PRs, full suite nightly.
+      # Smoke on PRs for fast feedback; everything on main, nightly and manual runs.
       - name: Run smoke tests
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'pull_request'
         run: npm run test:ios:smoke
       - name: Run full suite
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'pull_request'
         run: npm run test:ios
       - uses: actions/upload-artifact@v4
         if: always()
