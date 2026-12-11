@@ -30,7 +30,8 @@ src/
   helpers/
     timeouts.ts          every timeout in one place
     platform.ts          byPlatform(), text selectors per platform
-    gestures.ts          W3C pointer swipes, swipeUntilDisplayed()
+    gestures.ts          W3C pointer taps and swipes, swipeUntilDisplayed()
+    keyboard.ts          dismissKeyboard() that works on both platforms
   data/
     strings.ts           text the app shows, for assertions
     users.ts             a fresh user per test, no stored credentials
@@ -53,7 +54,7 @@ selectors live only in screen objects; waits and timeouts live only in helpers.
 - **Isolated data.** Each test creates its own user (`newUser()`), and `noReset: false` gives a fresh
   app per session, so tests don't depend on order.
 - **Debuggable failures.** On failure the run saves a screenshot, the screen recording and logcat /
-  syslog into `reports/` and attaches them to Allure.
+  syslog into `reports/` and attaches them to Allure. In CI it also prints the page source to the log.
 - **Flaky tests are tracked, not hidden.** One spec retry in CI only. Anything that passes on retry
   goes on a list to fix.
 - **CI speed.** PRs run the smoke suite for fast feedback; pushes to `main`, the nightly schedule and

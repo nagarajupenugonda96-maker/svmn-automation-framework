@@ -1,4 +1,5 @@
 import { swipeUntilDisplayed } from '../helpers/gestures';
+import { dismissKeyboard } from '../helpers/keyboard';
 import { textSelector } from '../helpers/platform';
 import { Timeouts } from '../helpers/timeouts';
 import { BaseScreen } from './base.screen';
@@ -40,16 +41,9 @@ class LoginScreen extends BaseScreen {
     await $(textSelector(message)).waitForDisplayed({ timeout: Timeouts.ELEMENT });
   }
 
-  /**
-   * The keyboard can cover the submit button on small screens:
-   * close it, scroll the button into view, then tap.
-   */
+  /** The keyboard can cover the submit button: close it, scroll the button into view, then tap. */
   private async submit(buttonSelector: string): Promise<void> {
-    if (await driver.isKeyboardShown()) {
-      // driver.hideKeyboard() is unreliable on iOS for React Native inputs with no Done key,
-      // so tap an empty part of the screen instead. Works on both platforms.
-      await $(SCREEN).click();
-    }
+    await dismissKeyboard();
     await swipeUntilDisplayed(buttonSelector);
     await $(buttonSelector).click();
   }

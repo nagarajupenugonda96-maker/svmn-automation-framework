@@ -103,6 +103,8 @@ jobs:
       # npm ci once package-lock.json is committed; npm install until then.
       - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run drivers:ios
+      - name: Install ffmpeg (needed for iOS screen recordings)
+        run: brew install ffmpeg
       - name: Show available simulators
         run: xcrun simctl list devices available | grep -i iphone
       # Smoke on PRs for fast feedback; everything on main, nightly and manual runs.

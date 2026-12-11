@@ -1,6 +1,6 @@
 import { Gesture } from './timeouts';
 
-interface Point {
+export interface Point {
   x: number;
   y: number;
 }
@@ -13,6 +13,17 @@ export async function swipe(from: Point, to: Point): Promise<void> {
     .down()
     .pause(Gesture.PRESS_PAUSE_MS)
     .move({ duration: Gesture.SWIPE_DURATION_MS, x: Math.round(to.x), y: Math.round(to.y) })
+    .up()
+    .perform();
+}
+
+/** A single tap at a screen point. */
+export async function tapAt(point: Point): Promise<void> {
+  await driver
+    .action('pointer', { parameters: { pointerType: 'touch' } })
+    .move({ x: Math.round(point.x), y: Math.round(point.y) })
+    .down()
+    .pause(Gesture.PRESS_PAUSE_MS)
     .up()
     .perform();
 }

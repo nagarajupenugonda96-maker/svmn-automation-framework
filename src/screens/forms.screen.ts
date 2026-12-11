@@ -1,3 +1,4 @@
+import { dismissKeyboard } from '../helpers/keyboard';
 import { BaseScreen } from './base.screen';
 
 class FormsScreen extends BaseScreen {
@@ -8,8 +9,10 @@ class FormsScreen extends BaseScreen {
   private get toggle() { return $('~switch'); }
   private get toggleHint() { return $('~switch-text'); }
 
+  /** Types into the input and closes the keyboard, which would otherwise cover the tab bar. */
   async typeText(text: string): Promise<void> {
     await this.textInput.setValue(text);
+    await dismissKeyboard();
   }
 
   async typedResult(): Promise<string> {

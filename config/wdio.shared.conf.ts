@@ -7,6 +7,7 @@ import { Timeouts } from '../src/helpers/timeouts';
 
 const REPORTS_DIR: string = path.resolve('reports');
 const IS_CI: boolean = Boolean(process.env.CI);
+const PAGE_SOURCE_LOG_LIMIT = 20_000;
 
 function safeName(title: string): string {
   return title.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
@@ -74,6 +75,11 @@ export const sharedConfig: Omit<WebdriverIO.Config, 'capabilities'> = {
     await driver.takeScreenshot();
     if (video) {
       saveArtifact('videos', `${name}.mp4`, Buffer.from(video, 'base64'), 'video/mp4');
+    }
+    if (IS_CI) {
+      // Print the element tree into the job log so failures can be diagnosed without artifacts.
+      const source: string = await driver.getPageSource();
+      console.log(`--- page source at failure (${name}) ---\n${source.slice(0, PAGE_SOURCE_LOG_LIMIT)}`);
     }
     const logType: string = driver.isAndroid ? 'logcat' : 'syslog';
     try {
