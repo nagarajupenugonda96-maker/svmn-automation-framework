@@ -43,7 +43,8 @@ class LoginScreen extends BaseScreen {
 
   /** The keyboard can cover the submit button: close it, scroll the button into view, then tap. */
   private async submit(buttonSelector: string): Promise<void> {
-    await dismissKeyboard();
+    // Tapping the screen container closes the keyboard without touching an input or the toggle.
+    await dismissKeyboard(SCREEN);
     await swipeUntilDisplayed(buttonSelector);
     await $(buttonSelector).click();
   }

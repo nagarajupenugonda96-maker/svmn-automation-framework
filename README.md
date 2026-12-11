@@ -108,6 +108,12 @@ the latest app build yet. Before the first run, open the app in
 - the validation messages in `src/data/strings.ts`
 - the Android alert resource ids in `src/screens/native-alert.ts`
 
+## Known issues
+
+| Test | Platform | Status |
+|---|---|---|
+| Sign up › signs up a new user | iOS | Quarantined (skipped on iOS). In CI the page source at failure shows the password field with 1 character and "Confirm password" empty after typing, so the form fails validation. Suspected cause: iOS password AutoFill on a form with two secure fields. Next step: reproduce on a local simulator with AutoFill off. Passes on Android. |
+
 ## CI
 
 `.github/workflows/mobile-e2e.yml` downloads the app once, then runs an Android job (emulator with a
