@@ -1,0 +1,29 @@
+import { Strings } from '../../../src/data/strings';
+import { newUser } from '../../../src/data/users';
+import LoginScreen from '../../../src/screens/login.screen';
+import NativeAlert from '../../../src/screens/native-alert';
+import TabBar from '../../../src/screens/tab-bar';
+
+describe('Sign up', () => {
+  beforeEach(async () => {
+    await TabBar.waitForShown();
+    await TabBar.openLogin();
+    await LoginScreen.waitForShown();
+  });
+
+  afterEach(async () => {
+    if (await NativeAlert.isShown()) {
+      await NativeAlert.accept();
+    }
+  });
+
+  it('signs up a new user', async () => {
+    const user = newUser();
+
+    await LoginScreen.signUp(user.email, user.password);
+
+    const alertText: string = await NativeAlert.text();
+    expect(alertText).toContain(Strings.SIGN_UP_SUCCESS_TITLE);
+    expect(alertText).toContain(Strings.SIGN_UP_SUCCESS_MESSAGE);
+  });
+});
